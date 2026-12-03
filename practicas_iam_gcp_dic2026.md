@@ -1,4 +1,4 @@
-# Prácticas Hands-On: IAM en Google Cloud
+# Prácticas: IAM en Google Cloud
 ## Custom Roles, Condiciones, Service Accounts e Impersonación
 
 ---
