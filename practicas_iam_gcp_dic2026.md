@@ -182,11 +182,11 @@ Antes de crear nada, mide cuántos permisos tiene cada tipo de rol:
 ```bash
 # Basic role
 gcloud iam roles describe roles/editor --format=json | jq '.includedPermissions | length'
-# Output aproximado: varios miles (crece a medida que Google añade servicios)
+# Output aproximado:  miles (crece a medida que Google añade servicios)
 
 # Predefined role
 gcloud iam roles describe roles/storage.admin --format=json | jq '.includedPermissions | length'
-# Output aproximado: 50-80
+# Output aproximado: 100-120
 
 # Ver los permisos de un predefinido
 gcloud iam roles describe roles/storage.admin \
