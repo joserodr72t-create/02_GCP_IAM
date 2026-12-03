@@ -466,31 +466,6 @@ done
 
 **Pregunta:** ¿para qué casos usarías un rol por función y para cuáles un custom role?
 
-### 5.3 Deny Policy (solo si tu proyecto pertenece a una organización)
-
-Las deny policies necesitan el rol **Deny Admin** (`roles/iam.denyAdmin`) concedido **en la organización**. Con una cuenta personal no podrás ejecutarlo, pero analiza el ejemplo:
-
-```bash
-cat > deny-buckets-delete.json <<EOF
-{
-  "displayName": "Nadie salvo el equipo de plataforma puede borrar buckets",
-  "rules": [
-    {
-      "denyRule": {
-        "deniedPrincipals": ["principalSet://goog/public:all"],
-        "exceptionPrincipals": ["principalSet://goog/group/plataforma@empresa.com"],
-        "deniedPermissions": ["storage.googleapis.com/buckets.delete"]
-      }
-    }
-  ]
-}
-EOF
-
-gcloud iam policies create deny-buckets-delete \
-    --attachment-point=cloudresourcemanager.googleapis.com/projects/$PROJECT_ID \
-    --kind=denypolicies \
-    --policy-file=deny-buckets-delete.json
-```
 
 **Preguntas:**
 1. Aunque el compañero tenga `storage.buckets.delete` en su custom role, ¿podría borrar un bucket? ¿Por qué?
