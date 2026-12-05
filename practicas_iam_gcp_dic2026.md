@@ -642,7 +642,6 @@ jq '{type, service_account_impersonation_url}' "$ADC_FILE"
 ```
 
 ### 3.3 Script de Consulta
-
 ```python
 # Archivo: ~/iam-lab/consulta_bq.py
 """
@@ -659,7 +658,11 @@ from google.cloud import bigquery
 
 PROJECT_ID = os.environ["PROJECT_ID"]
 
-credentials, _ = google.auth.default()
+# Scopes explícitos: con ADC de impersonación son obligatorios si refrescamos a mano
+# (en la VM el metadata server los ignora y usa los de la instancia)
+credentials, _ = google.auth.default(
+    scopes=["https://www.googleapis.com/auth/cloud-platform"]
+)
 credentials.refresh(google.auth.transport.requests.Request())   # obtiene el token y resuelve la identidad
 identidad = getattr(credentials, "service_account_email", None) or getattr(
     credentials, "_target_principal", "desconocida"
@@ -702,7 +705,7 @@ ejecutar(
     "Escritura: crear una tabla nueva",
     f"CREATE TABLE `{PROJECT_ID}.iam_lab.prohibida` AS SELECT 1 AS x",
 )
-```
+´´´
 
 ### 3.4 Ejecutar — Primera Vuelta (sin `dataViewer`)
 
